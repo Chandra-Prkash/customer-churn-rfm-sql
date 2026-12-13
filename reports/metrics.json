@@ -1,0 +1,36 @@
+{
+  "train_cutoff": "1997-09-30",
+  "train_horizon_end": "1998-03-31",
+  "test_cutoff": "1997-12-31",
+  "test_horizon_end": "1998-06-30",
+  "train_customers": 23500,
+  "test_customers": 23502,
+  "train_churn_rate": 0.7411914893617021,
+  "test_churn_rate": 0.7713386094800443,
+  "models": {
+    "Baseline: recency only": {
+      "roc_auc": 0.7950864583357284,
+      "pr_auc": 0.9087788922165595,
+      "brier": null
+    },
+    "Logistic regression": {
+      "roc_auc": 0.8064615861946524,
+      "pr_auc": 0.9122477925307321,
+      "brier": 0.1288929044452344
+    },
+    "Gradient boosting": {
+      "roc_auc": 0.8070826863742955,
+      "pr_auc": 0.9130590341143622,
+      "brier": 0.1315465390264842
+    }
+  },
+  "best_model": "Gradient boosting",
+  "top_decile_return_rate": 0.7277754147171416,
+  "top_decile_lift": 1.2131792709567917,
+  "top_decile_churn_rate": 0.9357720119098256,
+  "bottom_decile_churn_rate": 0.27222458528285837,
+  "top_1000_list": {
+    "model_list_churner_spend_share": 0.20142406790612513,
+    "rule_list_churner_spend_share": 0.1937491185056706
+  }
+}
