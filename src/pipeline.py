@@ -31,9 +31,11 @@ from src.db import ROOT, build_database, run_sql_file, set_params
 OUT = ROOT / "data" / "processed"
 FIG = ROOT / "reports" / "figures"
 
-# Train: behaviour up to 30 Sep 1997 -> did they buy in the next 6 months?
+# Train: behaviour up to 30 Jun 1997 -> did they buy in the next 6 months?
 # Test : behaviour up to 31 Dec 1997 -> did they buy in the next 6 months?
-TRAIN_CUTOFF, TRAIN_HORIZON = "1997-09-30", "1998-03-31"
+# The training outcome must end by the test cutoff. Otherwise the model learns from purchases that
+# are also part of the test outcome.
+TRAIN_CUTOFF, TRAIN_HORIZON = "1997-06-30", "1997-12-31"
 TEST_CUTOFF, TEST_HORIZON = "1997-12-31", "1998-06-30"
 
 FEATURES = [
@@ -138,8 +140,8 @@ def main() -> None:
             "brier": brier_score_loss(y_te, p),
         }
 
-    # Pick by ROC-AUC. (Logistic regression is practically tied; its permutation importances
-    # are unstable because monetary, frequency and avg order value are collinear.)
+    # Pick by ROC-AUC. Read the permutation importances of logistic regression with care:
+    # monetary, frequency and avg order value are collinear, which inflates them.
     best_name = max(fitted, key=lambda n: results[n]["roc_auc"])
     best, p_best = fitted[best_name], scores[best_name]
     deciles = decile_table(y_te, p_best)

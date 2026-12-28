@@ -32,6 +32,11 @@ def test_rfm_covers_every_customer_once(con):
     assert abs(summary.pct_revenue.sum() - 100) < 0.5
 
 
+def test_training_outcome_ends_before_the_test_outcome_starts():
+    from src.pipeline import TEST_CUTOFF, TRAIN_CUTOFF, TRAIN_HORIZON
+    assert TRAIN_CUTOFF < TRAIN_HORIZON <= TEST_CUTOFF
+
+
 def test_churn_features_have_no_future_leakage(con):
     set_params(con, "1997-09-30", "1998-03-31")
     f = run_sql_file(con, "05_churn_features.sql")

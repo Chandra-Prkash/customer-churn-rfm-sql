@@ -1,11 +1,11 @@
 {
-  "train_cutoff": "1997-09-30",
-  "train_horizon_end": "1998-03-31",
+  "train_cutoff": "1997-06-30",
+  "train_horizon_end": "1997-12-31",
   "test_cutoff": "1997-12-31",
   "test_horizon_end": "1998-06-30",
   "train_customers": 23500,
   "test_customers": 23502,
-  "train_churn_rate": 0.7411914893617021,
+  "train_churn_rate": 0.7268510638297873,
   "test_churn_rate": 0.7713386094800443,
   "models": {
     "Baseline: recency only": {
@@ -14,23 +14,23 @@
       "brier": null
     },
     "Logistic regression": {
-      "roc_auc": 0.8064615861946524,
-      "pr_auc": 0.9122477925307321,
-      "brier": 0.1288929044452344
+      "roc_auc": 0.8051422147218589,
+      "pr_auc": 0.9113027918677802,
+      "brier": 0.12916024057027806
     },
     "Gradient boosting": {
-      "roc_auc": 0.8070826863742955,
-      "pr_auc": 0.9130590341143622,
-      "brier": 0.1315465390264842
+      "roc_auc": 0.7938350042176199,
+      "pr_auc": 0.9052922096355953,
+      "brier": 0.13382707005770852
     }
   },
-  "best_model": "Gradient boosting",
-  "top_decile_return_rate": 0.7277754147171416,
-  "top_decile_lift": 1.2131792709567917,
-  "top_decile_churn_rate": 0.9357720119098256,
-  "bottom_decile_churn_rate": 0.27222458528285837,
+  "best_model": "Logistic regression",
+  "top_decile_return_rate": 0.7405359421522757,
+  "top_decile_lift": 1.2027018136167102,
+  "top_decile_churn_rate": 0.9276903445342407,
+  "bottom_decile_churn_rate": 0.25946405784772436,
   "top_1000_list": {
-    "model_list_churner_spend_share": 0.20142406790612513,
+    "model_list_churner_spend_share": 0.20062688753174962,
     "rule_list_churner_spend_share": 0.1937491185056706
   }
 }
