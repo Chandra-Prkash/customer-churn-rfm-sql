@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Chandra-Prkash/customer-churn-rfm-sql/actions/workflows/ci.yml/badge.svg)](https://github.com/Chandra-Prkash/customer-churn-rfm-sql/actions/workflows/ci.yml)
 
+**[▶ Try the live app](https://chandra-prkash-customer-churn-rfm-sql-app-d7p56c.streamlit.app/)**
+
 **Which customers of an online retailer will stop buying in the next 6 months, and who should a retention team contact first?**
 
 This project takes 69,659 raw transactions from **CDNOW**, an online music retailer, and answers that question end to end:
